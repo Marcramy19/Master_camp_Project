@@ -1,31 +1,31 @@
-# 1. Virtual Environment (Never push your Python environment)
+# 1. Python Environment
 venv/
 env/
-.venv/
+__pycache__/
+*.pyc
 
-# 2. Database (Exclude the SQLite database file)
+# 2. Database
 app.db
 *.sqlite3
 
-# 3. Trained ML Models (Exclude the heavy .pkl and .keras files)
-models/*.pkl
-models/*.keras
-models/*.h5
+# 3. ML Models & Training Scripts (EXCLUDE THESE)
+models/
+train_model_offline.py
+train_cnn_offline.py
+*.pkl
+*.keras
+*.h5
 
-# 4. Uploaded Images (Exclude user-uploaded images)
-static/uploads/*
-!static/uploads/.gitkeep
-
-# 5. The Dataset (Exclude the raw images, usually too large for GitHub)
+# 4. Datasets
 dataset/
 Data/
 
-# 6. Python Cache & System Files
-__pycache__/
-*.pyc
+# 5. Uploaded Images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# 6. System & IDE
 .DS_Store
 Thumbs.db
-
-# 7. IDE Settings
 .vscode/
 .idea/
