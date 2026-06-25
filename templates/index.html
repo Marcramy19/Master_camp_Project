@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Upload Trash Can Image</h3>
+                                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="formFileMultiple" class="form-label">Select images (JPG, PNG) - Hold Ctrl/Cmd to select multiple!</label>
+                        <input class="form-control" type="file" id="formFileMultiple" name="files" multiple required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="zoneSelect" class="form-label">Select Location Zone (Applies to all selected images)</label>
+                        <select class="form-select" id="zoneSelect" name="zone" required>
+                            <option value="Zone A">Zone A (Downtown)</option>
+                            <option value="Zone B">Zone B (Residential)</option>
+                            <option value="Zone C">Zone C (Market Area)</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Upload & Analyze All</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

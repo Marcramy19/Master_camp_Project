@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4"> Smart City Dashboard</h2>
+
+<!-- Key Metrics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Images</h5>
+                <h2 class="display-4">{{ total_images }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Full Bins (Risk)</h5>
+                <h2 class="display-4">{{ label_counts.get('Full', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Empty Bins (Safe)</h5>
+                <h2 class="display-4">{{ label_counts.get('Empty', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row">
+    <!-- Pie Chart: Label Distribution -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">🗑️ Bin Status Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bar Chart: Risk Zones -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">🗺️ Overflow Risk by Zone</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="zoneChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // --- 1. Status Pie Chart ---
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Full', 'Empty'],
+            datasets: [{
+                data: [{{ label_counts.get('Full', 0) }}, {{ label_counts.get('Empty', 0) }}],
+                backgroundColor: ['#dc3545', '#198754']
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // --- 2. Zone Risk Bar Chart ---
+    const zoneCtx = document.getElementById('zoneChart').getContext('2d');
+    new Chart(zoneCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ full_bins_by_zone.keys() | list | tojson }},
+            datasets: [{
+                label: 'Number of Full Bins',
+                data: {{ full_bins_by_zone.values() | list | tojson }},
+                backgroundColor: '#0d6efd'
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+</script>
+{% endblock %}

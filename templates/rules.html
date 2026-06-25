@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Classification Rules Manager</h2>
+
+<div class="row">
+    <!-- Add New Rule Form -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">➕ Add New Rule</h5>
+            </div>
+            <div class="card-body">
+                <form action="/rules/add" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Rule Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g., Dark Image Rule" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Feature</label>
+                        <select name="parameter" class="form-select" required>
+                            <option value="avg_brightness">Average Brightness</option>
+                            <option value="contrast">Contrast</option>
+                            <option value="edge_density">Edge Density (%)</option>
+                            <option value="color_variance">Color Variance</option>
+                            <option value="file_size_kb">File Size (KB)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Operator</label>
+                        <select name="operator" class="form-select" required>
+                            <option value="<">&lt; (less than)</option>
+                            <option value="<=">&le; (less or equal)</option>
+                            <option value=">">&gt; (greater than)</option>
+                            <option value=">=">&ge; (greater or equal)</option>
+                            <option value="==">== (equal)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Threshold Value</label>
+                        <input type="number" step="0.1" name="value" class="form-control" placeholder="e.g., 100" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Classify As</label>
+                        <select name="target_label" class="form-select" required>
+                            <option value="Full">Full (Dirty)</option>
+                            <option value="Empty">Empty (Clean)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Add Rule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Quick Tips -->
+        <div class="alert alert-info mt-3">
+            <strong>💡 Tips:</strong>
+            <ul class="mb-0 mt-2 small">
+                <li>Full bins are usually <strong>darker</strong> (low brightness)</li>
+                <li>Full bins have <strong>more edges</strong> (high edge density)</li>
+                <li>Full bins are <strong>larger files</strong> (more data)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Existing Rules List -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">📋 Active Rules (evaluated in order)</h5>
+            </div>
+            <div class="card-body">
+                {% if rules %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Rule Name</th>
+                                <th>Condition</th>
+                                <th>Label</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rule in rules %}
+                            <tr>
+                                <td>{{ rule.id }}</td>
+                                <td><strong>{{ rule.name }}</strong></td>
+                                <td>
+                                    <code>{{ rule.parameter }} {{ rule.operator }} {{ rule.value }}</code>
+                                </td>
+                                <td>
+                                    {% if rule.target_label == 'Full' %}
+                                        <span class="badge bg-danger">Full</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Empty</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form action="/rules/delete/{{ rule.id }}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                                onclick="return confirm('Delete this rule?')">🗑️</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning text-center">
+                    No rules configured yet. Add your first rule to enable auto-classification!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

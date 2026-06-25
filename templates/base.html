@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild Dump Prevention</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    html {
+        scroll-behavior: smooth;
+    }
+    /* Adds a little padding so the card isn't glued to the very top of the screen */
+    .card {
+        scroll-margin-top: 80px; 
+    }
+</style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="/">🗑️ Wild Dump Prevention</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Upload</a>
+                <a class="nav-link" href="/gallery">Gallery</a>
+                <a class="nav-link" href="/rules">Rules</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
